@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+"""Phase 4-B3: 解析 55W 尝试 trace。"""
+import re
+
+R = r"<data-dir>"
+lines = open(R + r"\p4b3_trace.txt", encoding="utf-8", errors="replace").read().replace("\r", "").splitlines()
+rows = []
+for l in lines:
+    m = re.match(r"(\d\d:\d\d:\d\d) cap=(\S+) bv=(\S+) bi=(\S+) bt=(\S+) uv=(\S+) ui=(\S+)", l)
+    if not m:
+        continue
+    ts, cap, bv, bi, bt, uv, ui = m.groups()
+    eff = re.search(r"effective=(\S+) type=(\S+) v=(\d+)", l)
+    mx = re.search(r"MAX_VOTER:\s+en=(\d) v=(\d+)", l)
+    bt_v = re.search(r"BATT_TEMP_VOTER:\s+en=(\d) v=(\d+)", l)
+    st_v = re.search(r"STEP_VOTER:\s+en=(\d) v=(\d+)", l)
+    rows.append((ts, int(cap), int(bv), int(bi), int(bt), int(uv), int(ui),
+                 eff.group(3) if eff else "?", eff.group(1) if eff else "?",
+                 mx.group(2) if mx else "?", bt_v.group(2) if bt_v else "?",
+                 st_v.group(2) if st_v else "?"))
+print("samples:", len(rows))
+for r in rows:
+    print("%s cap=%d bv=%.3fV bi=%dmA bt=%d uv=%.2fV ui=%.3fmA eff=%s(%s) MAX=%s BT=%s STEP=%s" % (
+        r[0], r[1], r[2] / 1e6, r[3], r[4], r[5] / 1e6, r[6] / 1e3, r[7], r[8], r[9], r[10], r[11]))
+print("peak_uv=%.3fV" % (max(r[5] for r in rows) / 1e6))
+print("peak_ui=%.3fmA" % (max(r[6] for r in rows) / 1e3))
+print("peak_usb_p=%.2fW" % (max(r[5] * r[6] for r in rows) / 1e12))
+neg = [r for r in rows if r[3] < 0]
+if neg:
+    b = min(neg, key=lambda r: r[3])
+    print("peak_batt_charge=%.3fW at %s (bi=%dmA bv=%.3fV)" % (-b[3] * b[2] / 1e9, b[0], b[3], b[2] / 1e6))

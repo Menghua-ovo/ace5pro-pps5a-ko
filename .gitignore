@@ -1,0 +1,14 @@
+*.ko
+*.o
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+Module.symvers
+modules.order
+__pycache__/
+raw/
+assets/
+*.dtb
+*.dtbo
+*.dts
