@@ -103,6 +103,6 @@
 | `poc_rw/pps55w_rw_poc.c` / `Makefile` | 受控可逆写入 PoC（GPL-2.0，25 项写入，`dry_run` 默认 1） |
 | `phase0_env_report.md` … `phase4b5_fcl_audit.md` | 各阶段审计/报告（共 20+ 份） |
 | `phase4_full_curve_diff.md` | 3A vs 5A 全表核对（本轮） |
-| `_REPO_ARCHIVE_PLAN.md` | 新仓库归档与脱敏方案（本轮） |
+| 仓库归档 | 归档清单与脱敏说明以本仓库 `README.md` 为准 |
 
-**结项门禁**：本报告为 55W PPS 预研线正式结项文档；后续如需建仓归档，见 `_REPO_ARCHIVE_PLAN.md`（待确认仓库名/可见性/清单后执行，本轮未做任何 Git 操作）。
+**结项门禁**：本报告为 55W PPS 预研线正式结项文档；后续如需建仓归档，以本仓库 `README.md` 为准。

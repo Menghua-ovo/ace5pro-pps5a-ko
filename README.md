@@ -4,7 +4,7 @@
 
 ## 这是什么
 
-一加 Ace 5 Pro（PKR110，GKI 6.6）出厂带的是 3A PPS DTBO（`MAX_VOTER=3000` 等限流）。本仓库是一个 **GPL-2.0 内核模块**，在**原厂 3A DTBO、不刷机、不重启、不持久化**的前提下，用 **2 个 kprobe + 25 项受控可逆写入**，把 PPS 充电相关的电流上限临时拉到与 5A DTBO 等效的水平，卸载即 100% 还原。
+一加 Ace 5 Pro（PKR110，内核 6.6.118 / GKI 6.6）出厂带的是 3A PPS DTBO（`MAX_VOTER=3000` 等限流）。本仓库是一个 **GPL-2.0 内核模块**，在**原厂 3A DTBO、不刷机、不重启、不持久化**的前提下，用 **2 个 kprobe + 25 项受控可逆写入**，把 PPS 充电相关的电流上限临时拉到与 5A DTBO 等效的水平，卸载即 100% 还原。
 
 ## 实测结论（Phase 4-B5，原厂 3A DTBO，25% 电量，息屏 120 s）
 
@@ -52,7 +52,7 @@
 
 ```bash
 # 需要一个与设备同源的 GKI 6.6 内核树（含 CONFIG_DEBUG_INFO_BTF_MODULES=y）
-make -C src KDIR=/path/to/gki66-kernel-tree LLVM=1 modules
+make -C src KDIR=/path/to/gki66-kernel-tree
 ```
 
 要求：
@@ -62,7 +62,8 @@ make -C src KDIR=/path/to/gki66-kernel-tree LLVM=1 modules
 ## 离线硬门禁
 
 ```bash
-python3 scripts/verify_rw.py <path-to-pps55w_rw_poc.ko>
+# 先按脚本顶部把 KO / CMD / SRC 的 <data-dir> 换成实际路径（SRC 指向 src/pps55w_rw_poc.c）
+python3 scripts/verify_rw.py
 ```
 
 7 项断言：`this_module=0x600`、`init_module=0x188`、`cleanup_module=0x5b8`、kCFI `0x36b1c5a6`、`.note.gnu.property=0x02000000`、`stack_canary=1568`、未定义符号全在白名单 + `__versions` 逐比特匹配。
@@ -76,8 +77,15 @@ scripts/    离线门禁与分析脚本（verify_rw.py、puc_table_audit.py、tr
 docs/       结项报告与核心阶段报告；docs/phases/ 为其余阶段报告
 ```
 
+## 适用边界与风险
+
+- **仅适用于**一加 Ace 5 Pro（PKR110）原厂 GKI 6.6.118 内核（`6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`）；其他机型、其他内核版本（含同机型 OTA 后的新内核）均**未验证**。
+- 模块依赖固定结构偏移、GKI 6.6 符号白名单与 kCFI/ABI 门禁；跨机型或跨内核加载可能导致内核崩溃、数据丢失或硬件损坏。
+- 即使同机型同内核，OTA 或不同 DTBO 版本也可能使指纹校验失败；此时模块中止写入（`writes=0`）。
+- 默认 `dry_run=1` 只读，只有显式 `dry_run=0` 才执行写入；卸载即回滚。
+
 ## 免责声明
 
 - 本项目仅供个人研究与学习，**不构成对任何设备的改装建议**；修改充电参数有损坏电池/硬件的风险，使用后果自负。
-- 与 OnePlus / OPPO 官方无关；仓库中**不包含**任何厂商闭源二进制、完整 DT/DTBO 或真机日志。
+- 与 OnePlus / OPPO 官方无关；仓库中**不包含**任何厂商闭源二进制或完整 DT/DTBO；`docs/` 仅保留脱敏后的少量 dmesg 片段，`raw/` 原始日志未入库。
 - 许可证：**GPL-2.0**（见 `LICENSE`）。
