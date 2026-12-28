@@ -1,10 +1,78 @@
-# Ace 5 Pro (PKR110) 5A PPS 免改 DTBO —— 受控可逆写入 PoC
+<div align="center">
 
-> 研究归档仓库（v0.4，2026-12-25）。**只做研究记录，不提供刷机包、不持久化、不改 DTBO。**
+<h1>Ace 5 Pro (PKR110) 5A PPS 免改 DTBO PoC</h1>
+
+<p><b>Menghua-ovo · 一加 Ace 5 Pro 原厂 3A DTBO 受控可逆内核写入研究归档（v0.4）</b></p>
+
+<p>在原厂 3A DTBO、不刷机、不重启、不持久化的前提下，通过 2 个 kprobe 与 25 项受控可逆写入验证免改 DTBO 解锁 5A PPS 充电机理；仅作研究记录，不提供刷机包。</p>
+
+<!-- 第一排：项目状态与环境徽章 -->
+<p>
+  <img src="https://img.shields.io/badge/Status-Research%20Archive-6e7681?style=flat-square" alt="Research Archive" />
+  <img src="https://img.shields.io/badge/Device-OnePlus%20Ace%205%20Pro-eb0028?style=flat-square&logo=oneplus&logoColor=white" alt="Device" />
+  <img src="https://img.shields.io/badge/Kernel-GKI%206.6.118-FCC624?style=flat-square&logo=linux&logoColor=black" alt="GKI 6.6.118" />
+  <a href="https://github.com/Menghua-ovo/ace5pro-pps5a-ko/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/Menghua-ovo/ace5pro-pps5a-ko?style=flat-square&label=License&color=0969da" alt="License" />
+  </a>
+</p>
+
+<!-- 第二排：主仓跳转与社区交流 -->
+<p>
+  <a href="https://github.com/Menghua-ovo/ace5pro-menghua-tool">
+    <img src="https://img.shields.io/badge/%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E8%AF%B7%E7%94%A8-%E6%A2%A6%E5%8D%8E%E5%B7%A5%E5%85%B7%E7%AE%B1%20V3.0.1%2B-2ea44f?style=flat-square&logo=github&logoColor=white" alt="梦华工具箱 V3.0.1+" />
+  </a>
+  <a href="https://qm.qq.com/q/8QIkbbEARG">
+    <img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" />
+  </a>
+</p>
+
+<!-- 页内快速导航 -->
+<p>
+  <a href="#这是什么">这是什么</a> ·
+  <a href="#技术演进对比">技术演进对比</a> ·
+  <a href="#架构局限说明">架构局限说明</a> ·
+  <a href="#构建">构建</a> ·
+  <a href="#离线硬门禁">离线硬门禁</a> ·
+  <a href="#关联项目">关联项目</a> ·
+  <a href="https://github.com/Menghua-ovo/ace5pro-menghua-tool">前往主力工具箱</a>
+</p>
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **日常免改 DTBO 使用 55W PPS，请直接使用 [`ace5pro-menghua-tool` V3.0.1+](https://github.com/Menghua-ovo/ace5pro-menghua-tool)**：本仓库已先期独立跑通原厂 3A DTBO 免改 DTBO 解锁 5A PPS 的受控可逆写入方案并取得实测成果（电池端 **38.27 W**、25/25 项完整还原）；此后上游 `op13-cvchg v2.5.0` 推出了动态指令反解 + 单点 OCP 对齐的新方案（Hook G），为避免与上游内核模块产生双实现分叉和后续兼容性问题，主力模块 `ace5pro-menghua-tool V3.0.1+` 最终沿用上游方案（实测峰值 **44.40 W / `ibat=5042 mA`**，释放原子归位 `4400 mA`，0 FAILSAFE / 0 canary）。本仓库（v0.4，2026-12-25）**仅作前期独立研究成果与机理归档保留**，不提供刷机包、不持久化、不改 DTBO。
+
+> [!CAUTION]
+> **共存红线：严禁与 [`ace5pro-menghua-tool`](https://github.com/Menghua-ovo/ace5pro-menghua-tool) 或上游 `op13-cvchg` 同时加载！** 两边内核模块均会操作同一厂商驱动数据结构，同时挂载将导致：
+> 1. 双 kprobe 并发操作 `puc` 曲线表且缺少公共锁；
+> 2. 本仓库对 `LIM_IBAT_OPLUS (+0xe4)` 的写入会直接触发 `cvchg.ko` 的邻域金丝雀熔断；
+> 3. 后加载方会误存已被先加载方改写过的脏原值，导致卸载还原错乱。
 
 ## 这是什么
 
-一加 Ace 5 Pro（PKR110，内核 6.6.118 / GKI 6.6）出厂带的是 3A PPS DTBO（`MAX_VOTER=3000` 等限流）。本仓库是一个 **GPL-2.0 内核模块**，在**原厂 3A DTBO、不刷机、不重启、不持久化**的前提下，用 **2 个 kprobe + 25 项受控可逆写入**，把 PPS 充电相关的电流上限临时拉到与 5A DTBO 等效的水平，卸载即 100% 还原。
+一加 Ace 5 Pro（PKR110，内核 `6.6.118` / GKI 6.6）出厂带的是 3A PPS DTBO（`MAX_VOTER=3000` 等限流）。本仓库是一个 **GPL-2.0 内核模块**，在**原厂 3A DTBO、不刷机、不重启、不持久化**的前提下，用 **2 个 kprobe + 25 项受控可逆写入**，把 PPS 充电相关的电流上限临时拉到与 5A DTBO 等效的水平，卸载即 100% 还原。
+
+## 技术演进对比
+
+| 维度 | 本仓库 PoC（v0.4 研究归档） | 梦华工具箱 `V3.0.1+`（上游 `v2.5.0` Hook G） |
+| :--- | :--- | :--- |
+| **定位方式** | 固定结构偏移（强绑定 `6.6.118`） | ARM64 指令反解动态扫描（零硬编码偏移） |
+| **写入面** | 25 项写入（含 votable / limits / puc / CPA） | 单点电芯 OCP 对齐（`pps_ibat_over_third` 4400→6400 mA） |
+| **完整性保护** | 加载前静态指纹校验 | 值域校验 + 邻域金丝雀实时巡检（`canary=0`） |
+| **PKR110 原厂 3A DTBO 实测峰值** | 电池端 **38.27 W**（`ibat=-4313 mA`） | 电池端 **44.40 W**（`ibat=5042 mA`） |
+| **释放 / 卸载还原** | 25/25 项还原，`MAX_VOTER` 归位 3000 | 原子写回 `4400 mA`，0 FAILSAFE / 0 canary |
+| **使用建议** | 仅用于驱动机理学习与研究复盘 | **日常免改 DTBO 首选**（已集成至 `ace5pro-menghua-tool`） |
+
+## 架构局限说明
+
+作为早期独立验证性质的研究归档，本仓库 PoC 虽已在 `6.6.118` 真机上跑通受控可逆写入，但存在以下 4 项已知架构局限；同时考虑到上游 `op13-cvchg v2.5.0` 已合入统一方案，为防止兼容性与维护分叉，主力工具箱 `V3.0.1+` 已改为沿用上游方案，本仓库**不建议用于日常常驻**：
+
+1. **前置固定偏移强绑定 `6.6.118`**：`chip = work - 0x190`、`chip+0xd0/+0x7f0`、`mms+0x1e0/+0x328` 写死于实测固件布局，跨 OTA 若结构体发生挪位，会在指纹校验前解引用错位内存。
+2. **无锁直写 votable 槽位竞态**：直写 `votable+0x020+idx*0x18+4` 绕过了原厂 `vote_lock` 与重算流程，与并发 `vote()` 存在竞态，且需依赖外部触发重算才能生效。
+3. **写入面偏宽（含 `+0xe4`）**：25 项写入跨 OTA 排障成本较高；其中 `LIM_IBAT_OPLUS (+0xe4)` 在第三方 PPS 路径中用不到，改写不仅波及原厂头路径，还会直接触发 `cvchg.ko` 的邻域金丝雀告警。
+4. **参数权限与一次性锁存语义不一致**：`dry_run` / `patch_cpa` / `patch_over_limits` 声明为 `0644`（看似运行期可调），但 `mon_pre` / `cpa_pre` 首次命中即锁死 `g_pps_done` / `g_cpa_done`，运行期改写 sysfs 不会补写或回滚（更严谨应为 `0444` 加载期参数或补齐 `.set` 回调，且锁外快路径读取 `g_pps_done` / `fp_fail` 需配合 `READ_ONCE` / `smp_load_acquire`）。
 
 ## 实测结论（Phase 4-B5，原厂 3A DTBO，25% 电量，息屏 120 s）
 
@@ -77,6 +145,13 @@ scripts/    离线门禁与分析脚本（verify_rw.py、puc_table_audit.py、tr
 docs/       结项报告与核心阶段报告；docs/phases/ 为其余阶段报告
 ```
 
+## 关联项目
+
+| 仓库 | 说明 |
+| :--- | :--- |
+| [`ace5pro-menghua-tool`](https://github.com/Menghua-ovo/ace5pro-menghua-tool) | **主力模块（梦华 Ace 5 Pro 工具箱）**：`V3.0.1+` 已集成免改 DTBO 5A PPS（Hook G），附带全链路闭环控充、解容、触控/高刷恢复与 WebUI |
+| [`ace5pro-dtbo-tweaker`](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) | **配套 DTBO 工具箱**：通过修改 DTBO 解锁 5A PPS、公版 UFCS 7A、SuperVOOC 提速与 30–200 Hz 刷新率超频，解锁态免禁 AVB |
+
 ## 适用边界与风险
 
 - **仅适用于**一加 Ace 5 Pro（PKR110）原厂 GKI 6.6.118 内核（`6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`）；其他机型、其他内核版本（含同机型 OTA 后的新内核）均**未验证**。
@@ -84,8 +159,12 @@ docs/       结项报告与核心阶段报告；docs/phases/ 为其余阶段报�
 - 即使同机型同内核，OTA 或不同 DTBO 版本也可能使指纹校验失败；此时模块中止写入（`writes=0`）。
 - 默认 `dry_run=1` 只读，只有显式 `dry_run=0` 才执行写入；卸载即回滚。
 
+## 致谢
+
+- 感谢上游项目 [`aapplle/op13-cvchg`](https://github.com/aapplle/op13-cvchg) 及其作者 **枫落1911** 在内核实现评审与问题指正上提供的支持与帮助。
+
 ## 免责声明
 
 - 本项目仅供个人研究与学习，**不构成对任何设备的改装建议**；修改充电参数有损坏电池/硬件的风险，使用后果自负。
 - 与 OnePlus / OPPO 官方无关；仓库中**不包含**任何厂商闭源二进制或完整 DT/DTBO；`docs/` 仅保留脱敏后的少量 dmesg 片段，`raw/` 原始日志未入库。
-- 许可证：**GPL-2.0**（见 `LICENSE`）。
+- 许可证：**GPL-2.0**（见 [LICENSE](LICENSE)）。
