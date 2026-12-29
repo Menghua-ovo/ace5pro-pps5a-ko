@@ -2,13 +2,13 @@
 
 <h1>Ace 5 Pro (PKR110) 5A PPS 免改 DTBO PoC</h1>
 
-<p><b>Menghua-ovo · 一加 Ace 5 Pro 原厂 3A DTBO 受控可逆内核写入研究归档（v0.4）</b></p>
+<p><b>Menghua-ovo · 一加 Ace 5 Pro 原厂 3A DTBO 受控可逆内核写入研究存档（v0.4 · 研究归档 / 停止更新）</b></p>
 
 <p>在原厂 3A DTBO、不刷机、不重启、不持久化的前提下，通过 2 个 kprobe 与 25 项受控可逆写入验证免改 DTBO 解锁 5A PPS 充电机理；仅作研究记录，不提供刷机包。</p>
 
 <!-- 第一排：项目状态与环境徽章 -->
 <p>
-  <img src="https://img.shields.io/badge/Status-Research%20Archive-6e7681?style=flat-square" alt="Research Archive" />
+  <img src="https://img.shields.io/badge/Status-Research%20Archive%20%C2%B7%20%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3%E5%81%9C%E6%9B%B4-6e7681?style=flat-square" alt="Research Archive" />
   <img src="https://img.shields.io/badge/Device-OnePlus%20Ace%205%20Pro-eb0028?style=flat-square&logo=oneplus&logoColor=white" alt="Device" />
   <img src="https://img.shields.io/badge/Kernel-GKI%206.6.118-FCC624?style=flat-square&logo=linux&logoColor=black" alt="GKI 6.6.118" />
   <a href="https://github.com/Menghua-ovo/ace5pro-pps5a-ko/blob/main/LICENSE">
@@ -19,7 +19,7 @@
 <!-- 第二排：主仓跳转与社区交流 -->
 <p>
   <a href="https://github.com/Menghua-ovo/ace5pro-menghua-tool">
-    <img src="https://img.shields.io/badge/%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E8%AF%B7%E7%94%A8-%E6%A2%A6%E5%8D%8E%E5%B7%A5%E5%85%B7%E7%AE%B1%20V3.0.1%2B-2ea44f?style=flat-square&logo=github&logoColor=white" alt="梦华工具箱 V3.0.1+" />
+    <img src="https://img.shields.io/badge/%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E8%AF%B7%E7%94%A8-%E6%A2%A6%E5%8D%8E%E5%B7%A5%E5%85%B7%E7%AE%B1%20V3.2.0-2ea44f?style=flat-square&logo=github&logoColor=white" alt="梦华工具箱 V3.2.0" />
   </a>
   <a href="https://qm.qq.com/q/8QIkbbEARG">
     <img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" />
@@ -41,8 +41,10 @@
 
 ---
 
-> [!IMPORTANT]
-> **日常免改 DTBO 使用 55W PPS，请直接使用 [`ace5pro-menghua-tool` V3.0.1+](https://github.com/Menghua-ovo/ace5pro-menghua-tool)**：本仓库已先期独立跑通原厂 3A DTBO 免改 DTBO 解锁 5A PPS 的受控可逆写入方案并取得实测成果（电池端 **38.27 W**、25/25 项完整还原）；此后上游 `op13-cvchg v2.5.0` 推出了动态指令反解 + 单点 OCP 对齐的新方案（Hook G），为避免与上游内核模块产生双实现分叉和后续兼容性问题，主力模块 `ace5pro-menghua-tool V3.0.1+` 最终沿用上游方案（实测峰值 **44.40 W / `ibat=5042 mA`**，释放原子归位 `4400 mA`，0 FAILSAFE / 0 canary）。本仓库（v0.4，2026-12-25）**仅作前期独立研究成果与机理归档保留**，不提供刷机包、不持久化、不改 DTBO。
+> [!WARNING]
+> **⚠️ 本仓库已归档（停止更新 · 仅作研究记录保留）**
+>
+> **日常免改 DTBO 使用 55W PPS，请直接使用 [`ace5pro-menghua-tool`](https://github.com/Menghua-ovo/ace5pro-menghua-tool)（自 `V3.0.1` 集成，最新 `V3.2.0` 已默认开启自动适配）**：本仓库已先期独立跑通原厂 3A DTBO 免改 DTBO 解锁 5A PPS 的受控可逆写入方案并取得实测成果（电池端 **38.27 W**、25/25 项完整还原）；此后上游 `op13-cvchg v2.5.0` 推出了动态指令反解 + 单点 OCP 对齐的新方案（Hook G），为避免与上游内核模块产生双实现分叉和后续兼容性问题，主力模块 `ace5pro-menghua-tool` 最终沿用上游方案（实测峰值 **44.40 W / `ibat=5042 mA`**，释放原子归位 `4400 mA`，0 FAILSAFE / 0 canary）。本仓库（v0.4，2026-12-25）**仅作前期独立研究成果与机理归档保留**，不提供刷机包、不持久化、不改 DTBO。
 
 > [!CAUTION]
 > **共存红线：严禁与 [`ace5pro-menghua-tool`](https://github.com/Menghua-ovo/ace5pro-menghua-tool) 或上游 `op13-cvchg` 同时加载！** 两边内核模块均会操作同一厂商驱动数据结构，同时挂载将导致：
@@ -56,7 +58,7 @@
 
 ## 技术演进对比
 
-| 维度 | 本仓库 PoC（v0.4 研究归档） | 梦华工具箱 `V3.0.1+`（上游 `v2.5.0` Hook G） |
+| 维度 | 本仓库 PoC（v0.4 · 研究归档停更） | 梦华工具箱 `V3.0.1+`（最新 `V3.2.0` · Hook G） |
 | :--- | :--- | :--- |
 | **定位方式** | 固定结构偏移（强绑定 `6.6.118`） | ARM64 指令反解动态扫描（零硬编码偏移） |
 | **写入面** | 25 项写入（含 votable / limits / puc / CPA） | 单点电芯 OCP 对齐（`pps_ibat_over_third` 4400→6400 mA） |
@@ -147,10 +149,16 @@ docs/       结项报告与核心阶段报告；docs/phases/ 为其余阶段报�
 
 ## 关联项目
 
-| 仓库 | 说明 |
-| :--- | :--- |
-| [`ace5pro-menghua-tool`](https://github.com/Menghua-ovo/ace5pro-menghua-tool) | **主力模块（梦华 Ace 5 Pro 工具箱）**：`V3.0.1+` 已集成免改 DTBO 5A PPS（Hook G），附带全链路闭环控充、解容、触控/高刷恢复与 WebUI |
-| [`ace5pro-dtbo-tweaker`](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) | **配套 DTBO 工具箱**：通过修改 DTBO 解锁 5A PPS、公版 UFCS 7A、SuperVOOC 提速与 30–200 Hz 刷新率超频，解锁态免禁 AVB |
+一加 Ace 5 Pro（`PKR110`）系列 6 个开源仓库生态分工一览（选谁不踩坑）：
+
+| 仓库 | 定位与版本 | 说明 / 协作与互斥规则 |
+| :--- | :--- | :--- |
+| [**`ace5pro-menghua-tool`**](https://github.com/Menghua-ovo/ace5pro-menghua-tool) | **综合主入口** · `V3.2.0`（APK `V2.5.0`） | 一站式主力模块：Rust 静态主控 + `cvchg.ko`（`ko_abi=10`）+ 五页分级 WebUI 与壁纸中心；闭环控充、亮屏 8A、默认开启免 DTBO 55W PPS（Hook G 自动适配）、停充/夜间慢充/前台联动/协议互斥、高刷恢复、触控/音量、**单开关内置 `lz4kds`** 与冲突体检 |
+| [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) | **离线分区工具** · `v1.1.0` | 硬件级修改 DTBO：解锁满血 5A PPS、公版 UFCS 7A、SuperVOOC 阶梯与 30–200 Hz 刷新率超频；解锁态免禁 AVB。**与主仓深度协同**；**刷后严禁回锁 BL** |
+| [**`ace5pro-lz4kds-zram`**](https://github.com/Menghua-ovo/ace5pro-lz4kds-zram) | **独立 ZRAM 侧载仓** · `v1.1.0` | 纯源码 CI 编译 GPL-2.0 `LZ4KDS + SDDC` KSU `preinit` 模块（ColorOS 15/16/17 双变体 CRC 自动选包）；面向**只需轻量独立 ZRAM 压缩**的用户。与主仓内置单开关 `lz4kds` **自动互斥让渡（`rc=7` 不双加载）** |
+| [**`ace5pro-pps5a-ko`**](https://github.com/Menghua-ovo/ace5pro-pps5a-ko)（本仓） | **研究归档**（停更 · `v0.4`） | 原厂 3A DTBO 免改分区 5A PPS 早期 25 项可逆写入 PoC 实证归档（日常请直接用主仓 Hook G）；**严禁与主仓 `cvchg.ko` 或上游 `op13-cvchg` 同时加载** |
+| [`Ace5Pro-Touch-Module`](https://github.com/Menghua-ovo/Ace5Pro-Touch-Module) | **历史归档**（停更 · `V1.1.1`） | 早期独立触控采样率模块，功能已并入 `ace5pro-menghua-tool` |
+| [`ace5pro-dtbo-charging-tweaker`](https://github.com/Menghua-ovo/ace5pro-dtbo-charging-tweaker) | **历史归档**（停更 · `v1.0.0`） | 早期仅充电 DTBO 修改工具，已由 `ace5pro-dtbo-tweaker` 取代 |
 
 ## 适用边界与风险
 
@@ -159,9 +167,11 @@ docs/       结项报告与核心阶段报告；docs/phases/ 为其余阶段报�
 - 即使同机型同内核，OTA 或不同 DTBO 版本也可能使指纹校验失败；此时模块中止写入（`writes=0`）。
 - 默认 `dry_run=1` 只读，只有显式 `dry_run=0` 才执行写入；卸载即回滚。
 
-## 致谢
+## 致谢与交流
 
-- 感谢上游项目 [`aapplle/op13-cvchg`](https://github.com/aapplle/op13-cvchg) 及其作者 **枫落1911** 在内核实现评审与问题指正上提供的支持与帮助。
+- **上游致谢**：感谢上游项目 [`aapplle/op13-cvchg`](https://github.com/aapplle/op13-cvchg) 及其作者 **枫落1911** 在内核实现评审与问题指正上提供的支持与帮助。
+- **开发与维护**：GitHub [**@Menghua-ovo**](https://github.com/Menghua-ovo) / 酷安 [**@使一颗心免于哀伤_**](https://www.coolapk.com/u/2890594)。
+- **开源交流群**：QQ 群 [**Project MHT**](https://qm.qq.com/q/8QIkbbEARG)（群号 `1139289736`）。
 
 ## 免责声明
 
