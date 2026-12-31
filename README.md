@@ -18,8 +18,8 @@
 
 <!-- 第二排：主仓跳转与社区交流 -->
 <p>
-  <a href="https://github.com/Menghua-ovo/ace5pro-menghua-tool">
-    <img src="https://img.shields.io/badge/%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E8%AF%B7%E7%94%A8-%E6%A2%A6%E5%8D%8E%E5%B7%A5%E5%85%B7%E7%AE%B1%20V3.2.0-2ea44f?style=flat-square&logo=github&logoColor=white" alt="梦华工具箱 V3.2.0" />
+  <a href="https://github.com/Menghua-ovo/menghua-tempo">
+    <img src="https://img.shields.io/badge/%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E8%AF%B7%E7%94%A8-%E6%A2%A6%E5%8D%8E%E8%90%A4%E5%BE%8B%20Menghua%20Tempo-0f9d8a?style=flat-square&logo=github&logoColor=white" alt="梦华萤律 Menghua Tempo" />
   </a>
   <a href="https://qm.qq.com/q/8QIkbbEARG">
     <img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" />
@@ -34,20 +34,25 @@
   <a href="#构建">构建</a> ·
   <a href="#离线硬门禁">离线硬门禁</a> ·
   <a href="#关联项目">关联项目</a> ·
-  <a href="https://github.com/Menghua-ovo/ace5pro-menghua-tool">前往主力工具箱</a>
+  <a href="https://github.com/Menghua-ovo/menghua-tempo">前往梦华萤律主仓</a>
+</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/wing-divider-dark.svg" />
+    <img src="docs/images/wing-divider-light.svg" width="100%" alt="" />
+  </picture>
 </p>
 
 </div>
 
----
-
 > [!WARNING]
 > **⚠️ 本仓库已归档（停止更新 · 仅作研究记录保留）**
 >
-> **日常免改 DTBO 使用 55W PPS，请直接使用 [`ace5pro-menghua-tool`](https://github.com/Menghua-ovo/ace5pro-menghua-tool)（自 `V3.0.1` 集成，最新 `V3.2.0` 已默认开启自动适配）**：本仓库已先期独立跑通原厂 3A DTBO 免改 DTBO 解锁 5A PPS 的受控可逆写入方案并取得实测成果（电池端 **38.27 W**、25/25 项完整还原）；此后上游 `op13-cvchg v2.5.0` 推出了动态指令反解 + 单点 OCP 对齐的新方案（Hook G），为避免与上游内核模块产生双实现分叉和后续兼容性问题，主力模块 `ace5pro-menghua-tool` 最终沿用上游方案（实测峰值 **44.40 W / `ibat=5042 mA`**，释放原子归位 `4400 mA`，0 FAILSAFE / 0 canary）。本仓库（v0.4，2026-12-25）**仅作前期独立研究成果与机理归档保留**，不提供刷机包、不持久化、不改 DTBO。
+> **日常免改 DTBO 使用 55W PPS，请直接使用主力模块 [`梦华萤律（Menghua-ovo/menghua-tempo）`](https://github.com/Menghua-ovo/menghua-tempo)（原「梦华 Ace 5 Pro 工具箱」，已默认开启免改 DTBO 5A PPS 自动适配）**：本仓库已先期独立跑通原厂 3A DTBO 免改 DTBO 解锁 5A PPS 的受控可逆写入方案并取得实测成果（电池端 **38.27 W**、25/25 项完整还原）；此后上游 `op13-cvchg v2.5.0+` 推出了动态指令反解 + 单点 OCP 对齐的新方案（Hook G），为避免与上游内核模块产生双实现分叉和后续兼容性问题，主力模块 **梦华萤律** 沿用上游统一方案（在 PKR110 上实测峰值 **44.40 W / `ibat=5042 mA`**，释放原子归位 `4400 mA`，0 FAILSAFE / 0 canary）。本仓库（v0.4，2026-12-25）**仅作前期独立研究成果与机理归档保留**，不提供刷机包、不持久化、不改 DTBO。
 
 > [!CAUTION]
-> **共存红线：严禁与 [`ace5pro-menghua-tool`](https://github.com/Menghua-ovo/ace5pro-menghua-tool) 或上游 `op13-cvchg` 同时加载！** 两边内核模块均会操作同一厂商驱动数据结构，同时挂载将导致：
+> **共存红线：严禁与 [`梦华萤律（Menghua-ovo/menghua-tempo）`](https://github.com/Menghua-ovo/menghua-tempo) 或上游 `op13-cvchg` 同时加载！** 两边内核模块均会操作同一厂商驱动数据结构，同时挂载将导致：
 > 1. 双 kprobe 并发操作 `puc` 曲线表且缺少公共锁；
 > 2. 本仓库对 `LIM_IBAT_OPLUS (+0xe4)` 的写入会直接触发 `cvchg.ko` 的邻域金丝雀熔断；
 > 3. 后加载方会误存已被先加载方改写过的脏原值，导致卸载还原错乱。
@@ -58,14 +63,14 @@
 
 ## 技术演进对比
 
-| 维度 | 本仓库 PoC（v0.4 · 研究归档停更） | 梦华工具箱 `V3.0.1+`（最新 `V3.2.0` · Hook G） |
+| 维度 | 本仓库 PoC（v0.4 · 研究归档停更） | 梦华萤律 `Menghua-ovo/menghua-tempo`（Hook G） |
 | :--- | :--- | :--- |
 | **定位方式** | 固定结构偏移（强绑定 `6.6.118`） | ARM64 指令反解动态扫描（零硬编码偏移） |
 | **写入面** | 25 项写入（含 votable / limits / puc / CPA） | 单点电芯 OCP 对齐（`pps_ibat_over_third` 4400→6400 mA） |
 | **完整性保护** | 加载前静态指纹校验 | 值域校验 + 邻域金丝雀实时巡检（`canary=0`） |
 | **PKR110 原厂 3A DTBO 实测峰值** | 电池端 **38.27 W**（`ibat=-4313 mA`） | 电池端 **44.40 W**（`ibat=5042 mA`） |
 | **释放 / 卸载还原** | 25/25 项还原，`MAX_VOTER` 归位 3000 | 原子写回 `4400 mA`，0 FAILSAFE / 0 canary |
-| **使用建议** | 仅用于驱动机理学习与研究复盘 | **日常免改 DTBO 首选**（已集成至 `ace5pro-menghua-tool`） |
+| **使用建议** | 仅用于驱动机理学习与研究复盘 | **日常免改 DTBO 首选**（已集成至 `menghua-tempo`） |
 
 ## 架构局限说明
 
@@ -147,18 +152,33 @@ scripts/    离线门禁与分析脚本（verify_rw.py、puc_table_audit.py、tr
 docs/       结项报告与核心阶段报告；docs/phases/ 为其余阶段报告
 ```
 
+<div align="center">
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/wing-divider-dark.svg" />
+    <img src="docs/images/wing-divider-light.svg" width="100%" alt="" />
+  </picture>
+</p>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/tempo-eco-badge-dark.svg" />
+    <img src="docs/images/tempo-eco-badge-light.svg" height="28" alt="梦华萤律生态 · 早期机理研究归档" />
+  </picture>
+</p>
+</div>
+
 ## 关联项目
 
-一加 Ace 5 Pro（`PKR110`）系列 6 个开源仓库生态分工一览（选谁不踩坑）：
+生态开源仓库分工一览（选谁不踩坑）：
 
-| 仓库 | 定位与版本 | 说明 / 协作与互斥规则 |
+| 仓库 | 定位与适用范围 | 说明 / 协作与互斥规则 |
 | :--- | :--- | :--- |
-| [**`ace5pro-menghua-tool`**](https://github.com/Menghua-ovo/ace5pro-menghua-tool) | **综合主入口** · `V3.2.0`（APK `V2.5.0`） | 一站式主力模块：Rust 静态主控 + `cvchg.ko`（`ko_abi=10`）+ 五页分级 WebUI 与壁纸中心；闭环控充、亮屏 8A、默认开启免 DTBO 55W PPS（Hook G 自动适配）、停充/夜间慢充/前台联动/协议互斥、高刷恢复、触控/音量、**单开关内置 `lz4kds`** 与冲突体检 |
-| [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) | **离线分区工具** · `v1.1.0` | 硬件级修改 DTBO：解锁满血 5A PPS、公版 UFCS 7A、SuperVOOC 阶梯与 30–200 Hz 刷新率超频；解锁态免禁 AVB。**与主仓深度协同**；**刷后严禁回锁 BL** |
-| [**`ace5pro-lz4kds-zram`**](https://github.com/Menghua-ovo/ace5pro-lz4kds-zram) | **独立 ZRAM 侧载仓** · `v1.1.0` | 纯源码 CI 编译 GPL-2.0 `LZ4KDS + SDDC` KSU `preinit` 模块（ColorOS 15/16/17 双变体 CRC 自动选包）；面向**只需轻量独立 ZRAM 压缩**的用户。与主仓内置单开关 `lz4kds` **自动互斥让渡（`rc=7` 不双加载）** |
-| [**`ace5pro-pps5a-ko`**](https://github.com/Menghua-ovo/ace5pro-pps5a-ko)（本仓） | **研究归档**（停更 · `v0.4`） | 原厂 3A DTBO 免改分区 5A PPS 早期 25 项可逆写入 PoC 实证归档（日常请直接用主仓 Hook G）；**严禁与主仓 `cvchg.ko` 或上游 `op13-cvchg` 同时加载** |
-| [`Ace5Pro-Touch-Module`](https://github.com/Menghua-ovo/Ace5Pro-Touch-Module) | **历史归档**（停更 · `V1.1.1`） | 早期独立触控采样率模块，功能已并入 `ace5pro-menghua-tool` |
-| [`ace5pro-dtbo-charging-tweaker`](https://github.com/Menghua-ovo/ace5pro-dtbo-charging-tweaker) | **历史归档**（停更 · `v1.0.0`） | 早期仅充电 DTBO 修改工具，已由 `ace5pro-dtbo-tweaker` 取代 |
+| [**`menghua-tempo`**](https://github.com/Menghua-ovo/menghua-tempo) | **综合主力入口** · 梦华萤律 | **梦华萤律**（原梦华 Ace 5 Pro 工具箱）：欧加系充电管理与系统调校模块（**一加 Ace 5 Pro 深度定制**）；Rust 静态主控 + 5-KMI `cvchg.ko` + `5+20` 页 WebUI 与「萤律」APK，默认开启免改 DTBO 55W PPS（Hook G 自动适配） |
+| [**`ace5pro-dtbo-tweaker`**](https://github.com/Menghua-ovo/ace5pro-dtbo-tweaker) | **离线分区工具** · 萤律 DTBO（仅 `PKR110`） | **萤律 DTBO**：硬件级修改 Ace 5 Pro DTBO 解锁满血 5A PPS、公版 UFCS 7A、SuperVOOC 阶梯与双模式刷新率超频（标准 ≤144Hz 免守护 / 超限 AD296 真物理 218Hz），免禁 AVB。**与主仓双向协同**；**刷后严禁回锁 BL** |
+| [**`ace5pro-lz4kds-zram`**](https://github.com/Menghua-ovo/ace5pro-lz4kds-zram) | **独立 ZRAM 侧载仓** · `v1.1.0`（仅 `PKR110`） | 纯源码 CI 编译 GPL-2.0 `LZ4KDS + SDDC` KSU `preinit` 模块（ColorOS 15/16/17 双变体 CRC 自动选包）；面向**只需轻量独立 ZRAM 压缩**的 Ace 5 Pro 用户，与梦华萤律内置单开关 **二选一（`rc=7` 自动让渡）** |
+| [**`ace5pro-pps5a-ko`**](https://github.com/Menghua-ovo/ace5pro-pps5a-ko)（本仓） | **研究归档**（停更 · `v0.4`） | 原厂 3A DTBO 免改分区 5A PPS 早期 25 项可逆写入 PoC 实证归档（日常请直接用梦华萤律 Hook G）；**严禁与梦华萤律 `cvchg.ko` 或上游 `op13-cvchg` 同时加载** |
+| [`Ace5Pro-Touch-Module`](https://github.com/Menghua-ovo/Ace5Pro-Touch-Module) | **历史归档**（停更 · `V1.1.1`） | 早期独立触控采样率模块，功能已并入 `menghua-tempo` |
+| [`ace5pro-dtbo-charging-tweaker`](https://github.com/Menghua-ovo/ace5pro-dtbo-charging-tweaker) | **历史归档**（停更 · `v1.0.0`） | 早期仅充电 DTBO 修改工具，已由 **萤律 DTBO**（`ace5pro-dtbo-tweaker`）取代 |
 
 ## 适用边界与风险
 
