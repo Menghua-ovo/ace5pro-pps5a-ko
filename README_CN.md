@@ -13,19 +13,13 @@
   <img src="https://img.shields.io/badge/Status-Research%20Archive%20%C2%B7%20%E7%A0%94%E7%A9%B6%E5%BD%92%E6%A1%A3%E5%81%9C%E6%9B%B4-6e7681?style=flat-square" alt="Research Archive" />
   <img src="https://img.shields.io/badge/Device-OnePlus%20Ace%205%20Pro-eb0028?style=flat-square&logo=oneplus&logoColor=white" alt="Device" />
   <img src="https://img.shields.io/badge/Kernel-GKI%206.6.118-FCC624?style=flat-square&logo=linux&logoColor=black" alt="GKI 6.6.118" />
-  <a href="https://github.com/Menghua-ovo/ace5pro-pps5a-ko/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/Menghua-ovo/ace5pro-pps5a-ko?style=flat-square&label=License&color=0969da" alt="License" />
-  </a>
+  <a href="https://github.com/Menghua-ovo/ace5pro-pps5a-ko/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Menghua-ovo/ace5pro-pps5a-ko?style=flat-square&label=License&color=0969da" alt="License" /></a>
 </p>
 
 <!-- 第二排：主仓跳转与社区交流 -->
 <p>
-  <a href="https://github.com/Menghua-ovo/menghua-tempo">
-    <img src="https://img.shields.io/badge/%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E8%AF%B7%E7%94%A8-%E6%A2%A6%E5%8D%8E%E8%90%A4%E5%BE%8B%20Menghua%20Tempo-0f9d8a?style=flat-square&logo=github&logoColor=white" alt="梦华萤律 Menghua Tempo" />
-  </a>
-  <a href="https://qm.qq.com/q/8QIkbbEARG">
-    <img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" />
-  </a>
+  <a href="https://github.com/Menghua-ovo/menghua-tempo"><img src="https://img.shields.io/badge/%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E8%AF%B7%E7%94%A8-%E6%A2%A6%E5%8D%8E%E8%90%A4%E5%BE%8B%20Menghua%20Tempo-0f9d8a?style=flat-square&logo=github&logoColor=white" alt="梦华萤律 Menghua Tempo" /></a>
+  <a href="https://qm.qq.com/q/8QIkbbEARG"><img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" /></a>
 </p>
 
 <!-- 页内快速导航 -->
