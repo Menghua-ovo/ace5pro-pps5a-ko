@@ -17,7 +17,7 @@
 
 <p>
   <a href="https://github.com/Menghua-ovo/menghua-tempo"><img src="https://img.shields.io/badge/Daily%20Use-Menghua%20Tempo-0f9d8a?style=flat-square&logo=github&logoColor=white" alt="Menghua Tempo" /></a>
-  <a href="https://qm.qq.com/q/8QIkbbEARG"><img src="https://img.shields.io/badge/Project%20MHT%20QQ%20Group-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ Group: Project MHT (1139289736)" /></a>
+  <a href="https://qm.qq.com/q/8QIkbbEARG"><img src="https://img.shields.io/badge/Project%20MHT%20QQ%20Community-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ Community: Project MHT (1139289736)" /></a>
 </p>
 
 <p>
@@ -166,5 +166,5 @@ docs/       Final & phase reports
 
 - **Verified only on** stock OnePlus Ace 5 Pro (`PKR110`) GKI `6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k`; other devices or OTA builds are unverified.
 - **Credits**: Thanks to [`aapplle/op13-cvchg`](https://github.com/aapplle/op13-cvchg) and its author **枫落1911** for kernel implementation review and feedback.
-- **Maintainer & Community**: GitHub [**@Menghua-ovo**](https://github.com/Menghua-ovo) / Coolapk [**@使一颗心免于哀伤_**](https://www.coolapk.com/u/2890594) · QQ Group [**Project MHT**](https://qm.qq.com/q/8QIkbbEARG) (`1139289736`).
+- **Maintainer & Community**: GitHub [**@Menghua-ovo**](https://github.com/Menghua-ovo) / Coolapk [**@使一颗心免于哀伤_**](https://www.coolapk.com/u/2890594) · QQ Group [**Project MHT · Menghua Modding Community**](https://qm.qq.com/q/8QIkbbEARG) (`1139289736`, multi-project open-source & Android modding group).
 - **Disclaimer**: Strictly for personal research and study; unaffiliated with OnePlus/OPPO; contains zero proprietary binaries or raw DTBO images; provided **"AS-IS"** under **GPL-2.0** (see [LICENSE](LICENSE)).

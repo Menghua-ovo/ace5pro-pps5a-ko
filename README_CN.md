@@ -19,7 +19,7 @@
 <!-- 第二排：主仓跳转与社区交流 -->
 <p>
   <a href="https://github.com/Menghua-ovo/menghua-tempo"><img src="https://img.shields.io/badge/%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E8%AF%B7%E7%94%A8-%E6%A2%A6%E5%8D%8E%E8%90%A4%E5%BE%8B%20Menghua%20Tempo-0f9d8a?style=flat-square&logo=github&logoColor=white" alt="梦华萤律 Menghua Tempo" /></a>
-  <a href="https://qm.qq.com/q/8QIkbbEARG"><img src="https://img.shields.io/badge/Project%20MHT%20QQ%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：Project MHT（1139289736）" /></a>
+  <a href="https://qm.qq.com/q/8QIkbbEARG"><img src="https://img.shields.io/badge/%E6%A2%A6%E5%8D%8E%E8%90%A4%E5%BE%8B%C2%B7%E7%8E%A9%E6%9C%BA%E4%BA%A4%E6%B5%81%E7%BE%A4-1139289736-12B7F5?style=flat-square&logo=qq&logoColor=white" alt="QQ 群：梦华萤律 · 玩机开源交流群（1139289736）" /></a>
 </p>
 
 <!-- 页内快速导航 -->
@@ -187,7 +187,7 @@ docs/       结项报告与核心阶段报告；docs/phases/ 为其余阶段报�
 
 - **上游致谢**：感谢上游项目 [`aapplle/op13-cvchg`](https://github.com/aapplle/op13-cvchg) 及其作者 **枫落1911** 在内核实现评审与问题指正上提供的支持与帮助。
 - **开发与维护**：GitHub [**@Menghua-ovo**](https://github.com/Menghua-ovo) / 酷安 [**@使一颗心免于哀伤_**](https://www.coolapk.com/u/2890594)。
-- **开源交流群**：QQ 群 [**Project MHT**](https://qm.qq.com/q/8QIkbbEARG)（群号 `1139289736`）。
+- **开源玩机交流群**：QQ 群 [**梦华萤律 · 玩机开源交流群（Project MHT）**](https://qm.qq.com/q/8QIkbbEARG)（群号 `1139289736`）— 梦华个人多项目综合交流群，群文件已按机型独立分区。
 
 ## 免责声明
 
